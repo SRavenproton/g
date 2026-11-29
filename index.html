@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2026 選前自保手冊 · 認知作戰 × 縣市長地圖 × 24惡行</title>
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="認得中共認知作戰的 24 招、看清 22 縣市長參選人、記住中共對世界的 24 則惡行。判手法、不判立場；看到可疑訊息先停三秒。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2026 選前自保手冊 · 認知作戰 24 招 × 22 縣市長地圖 × 中共對世界 24 則惡行">
@@ -68,6 +71,23 @@
   svg#map{display:block;width:min(560px,90vw);height:auto}
   .region{fill:var(--region);fill-rule:evenodd;stroke:#9bb3aa;stroke-width:.8;cursor:pointer;transition:fill .15s}
   .region:hover,.region.on{fill:var(--teal)}
+  .region.res.w-kmt,.region.res.w-kmt:hover,.region.res.w-kmt.on{fill:var(--kmt)}
+  .region.res.w-dpp,.region.res.w-dpp:hover,.region.res.w-dpp.on{fill:var(--dpp)}
+  .region.res.w-tpp,.region.res.w-tpp:hover,.region.res.w-tpp.on{fill:var(--tpp)}
+  .region.res.w-ind,.region.res.w-ind:hover,.region.res.w-ind.on{fill:var(--ind)}
+  .region.res.w-oth,.region.res.w-oth:hover,.region.res.w-oth.on{fill:var(--oth)}
+  .region.res{stroke:#f4f8f6;stroke-width:1}
+  .region.res.tight{stroke:#16332a;stroke-width:1.7;stroke-dasharray:4 3}
+  .region.res:hover,.region.res.on{stroke:#16332a;stroke-width:2.2;stroke-dasharray:none}
+  .score{max-width:560px;margin:16px auto 0;padding:0 14px;box-sizing:border-box}
+  .sbar{display:flex;border-radius:9px;overflow:hidden;font-size:13.5px;font-weight:800;color:#fff;text-align:center}
+  .sbar .seg{padding:8px 4px;white-space:nowrap}
+  .snote{font-size:11.5px;color:var(--dim);text-align:center;margin-top:6px;line-height:1.6}
+  #tip .tres{border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:7px;margin-bottom:7px;line-height:1.65;font-size:12.5px}
+  #tip .tres .dot{display:inline-block;margin-right:6px;vertical-align:middle}
+  .cres{font-size:12.5px;line-height:1.55;padding:6px 9px;border-radius:8px;border-left:5px solid var(--ind);background:var(--surf2);color:var(--ink)}
+  .cres.r-kmt{border-left-color:var(--kmt)}.cres.r-dpp{border-left-color:var(--dpp)}.cres.r-tpp{border-left-color:var(--tpp)}.cres.r-oth{border-left-color:var(--oth)}
+  .cres.tight{border-left-style:dashed}
   .insets{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:10px}
   .inset{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:5px 7px;text-align:center}
   .inset svg{display:block;width:78px;height:54px}
@@ -175,11 +195,13 @@
 
 <section id="view-map" class="view hidden">
   <div class="banner">
+  <b>地圖顏色＝2026-11-28 縣市長開票最高票的政黨：國民黨 11、民進黨 10、無黨籍 1。</b> 資料是中選會各投開票所得票數一覽表（開票當晚），各縣市由投開票所逐一加總；<b>正式當選名單以中選會公告為準</b>。雲林縣（差 173 票）、花蓮縣（差 357 票）差距極小，以虛線標示。<br>
   <b>名單對齊中選會 2026-09-07 候選人登記彙總表，22 縣市共 81 人。</b>
   登記已於 09-04 截止，依選罷法第 31 條登記後不得撤回；資格審定與號次抽籤以中選會後續公告為準。「藍白共推」是國民黨＋民眾黨全民調整合結果；民進黨在花蓮、金門、連江未提名。<br>
   <b>投票日 2026-11-28（六）</b>；投票日前 10 天起民調封關（選罷法明定）——封關後看到的任何「民調」，先回第一單元第 04 招。<br>
   <span id="vote-cd"></span>
 </div>
+  <div class="score" id="score"></div>
   <div class="legend">
   <span class="it"><span class="dot dpp"></span>民進黨<span style="color:#74d6a2">(名字可點→官網/紀錄頁)</span></span>
   <span class="it"><span class="dot kmt"></span>國民黨</span>
@@ -308,6 +330,17 @@ const DATA = {"GEO":{"台東縣":[[[121.4469,23.4437],[121.4733,23.4406],[121.48
 const GEO=DATA.GEO, CAND=DATA.CAND, AVATAR=DATA.AVATAR;
 document.getElementById('hero-avatar').src=AVATAR;
 const PN={dpp:'民進黨',kmt:'國民黨',tpp:'民眾黨',ind:'無黨籍',oth:'其他'};
+const RESULT={"連江縣":{"w":"kmt","n":"王忠銘","v":4494,"p":58.33,"r":"曹爾元","rp":"ind","rv":3211,"m":1283,"mp":16.65,"t":67.87},"金門縣":{"w":"kmt","n":"陳玉珍","v":28750,"p":63.5,"r":"李文良","rp":"ind","rv":13253,"m":15497,"mp":34.23,"t":38.6},"宜蘭縣":{"w":"dpp","n":"林國漳","v":131828,"p":53.74,"r":"吳宗憲","rp":"kmt","rv":108735,"m":23093,"mp":9.41,"t":65.67},"新竹縣":{"w":"dpp","n":"鄭朝方","v":174384,"p":57.35,"r":"徐欣瑩","rp":"kmt","rv":122785,"m":51599,"mp":16.97,"t":64.69},"苗栗縣":{"w":"kmt","n":"鍾東錦","v":176917,"p":62.21,"r":"陳品安","rp":"dpp","rv":107461,"m":69456,"mp":24.42,"t":65.02},"彰化縣":{"w":"dpp","n":"陳素月","v":300929,"p":46.24,"r":"魏平政","rp":"kmt","rv":265486,"m":35443,"mp":5.45,"t":65.89},"南投縣":{"w":"kmt","n":"許淑華","v":169905,"p":62.5,"r":"温世政","rp":"dpp","rv":101958,"m":67947,"mp":24.99,"t":69.14},"雲林縣":{"w":"dpp","n":"劉建國","v":178357,"p":49.21,"r":"張嘉郡","rp":"kmt","rv":178184,"m":173,"mp":0.05,"t":67.31},"嘉義縣":{"w":"dpp","n":"蔡易餘","v":149040,"p":55.87,"r":"吳品叡","rp":"ind","rv":117743,"m":31297,"mp":11.73,"t":66.58},"屏東縣":{"w":"dpp","n":"周春米","v":271019,"p":61.46,"r":"蘇清泉","rp":"kmt","rv":169953,"m":101066,"mp":22.92,"t":67.44},"台東縣":{"w":"kmt","n":"吳秀華","v":68845,"p":61.35,"r":"陳瑩","rp":"dpp","rv":40832,"m":28013,"mp":24.96,"t":65.05},"花蓮縣":{"w":"kmt","n":"游淑貞","v":63013,"p":37.66,"r":"張峻","rp":"ind","rv":62656,"m":357,"mp":0.21,"t":64.26},"澎湖縣":{"w":"kmt","n":"陳振中","v":21832,"p":42.24,"r":"吳淑瑾","rp":"dpp","rv":16198,"m":5634,"mp":10.9,"t":57.08},"基隆市":{"w":"kmt","n":"謝國樑","v":99915,"p":51.26,"r":"童子瑋","rp":"dpp","rv":92790,"m":7125,"mp":3.66,"t":63.38},"新竹市":{"w":"ind","n":"高虹安","v":129159,"p":57.44,"r":"莊競程","rp":"dpp","rv":89261,"m":39898,"mp":17.74,"t":62.51},"嘉義市":{"w":"dpp","n":"王美惠","v":69815,"p":53.28,"r":"張啓楷","rp":"tpp","rv":55364,"m":14451,"mp":11.03,"t":61.41},"台北市":{"w":"kmt","n":"蔣萬安","v":781312,"p":53.72,"r":"沈伯洋","rp":"dpp","rv":664586,"m":116726,"mp":8.03,"t":72.14},"高雄市":{"w":"dpp","n":"賴瑞隆","v":774882,"p":52.9,"r":"柯志恩","rp":"kmt","rv":670728,"m":104154,"mp":7.11,"t":64.33},"新北市":{"w":"kmt","n":"李四川","v":1120555,"p":51.21,"r":"蘇巧慧","rp":"dpp","rv":1055630,"m":64925,"mp":2.97,"t":64.31},"台中市":{"w":"dpp","n":"何欣純","v":776310,"p":50.68,"r":"江啟臣","rp":"kmt","rv":741231,"m":35079,"mp":2.29,"t":65.05},"台南市":{"w":"dpp","n":"陳亭妃","v":521419,"p":52.49,"r":"謝龍介","rp":"kmt","rv":444098,"m":77321,"mp":7.78,"t":64.2},"桃園市":{"w":"kmt","n":"張善政","v":647498,"p":55.68,"r":"黃世杰","rp":"dpp","rv":515453,"m":132045,"mp":11.35,"t":60.43}};
+function fmtN(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function resTight(r){return r.mp<0.5;}
+function resClass(n){const r=RESULT[n];return r?(' res w-'+r.w+(resTight(r)?' tight':'')):'';}
+function resStyle(pa,n){const r=RESULT[n];if(r)pa.style.fillOpacity=(0.62+Math.min(r.mp,20)/20*0.38).toFixed(2);}
+function resHTML(n){const r=RESULT[n];if(!r)return'';return '<div class="tres"><span class="dot '+r.w+'"></span><b>'+r.n+'</b> '+PN[r.w]+' '+fmtN(r.v)+' 票（'+r.p+'%）<br>第二 '+r.r+' '+PN[r.rp]+' '+fmtN(r.rv)+' 票 · 差 '+fmtN(r.m)+' 票'+(resTight(r)?'（極小）':'')+'<br>投票率 '+r.t+'%</div>';}
+function cardRes(n){const r=RESULT[n];if(!r)return'';return '<div class="cres r-'+r.w+(resTight(r)?' tight':'')+'">開票最高票 <b>'+r.n+'</b>（'+PN[r.w]+'）'+fmtN(r.v)+' 票 · '+r.p+'% · 差 '+fmtN(r.m)+' 票'+(resTight(r)?' · 差距極小，待正式公告':'')+'</div>';}
+(function(){const c={};Object.keys(RESULT).forEach(function(k){c[RESULT[k].w]=(c[RESULT[k].w]||0)+1;});
+  const ord=Object.keys(c).sort(function(a,b){return c[b]-c[a];});const el=document.getElementById('score');if(!el)return;
+  el.innerHTML='<div class="sbar">'+ord.map(function(p){return '<span class="seg '+p+'" style="flex:'+c[p]+'">'+PN[p]+' '+c[p]+'</span>';}).join('')
+    +'</div><div class="snote">2026-11-28 縣市長開票最高票 · 22 縣市 · 顏色越深差距越大 · 虛線＝差距不到 0.5%</div>';})();
 const INSET=['金門縣','連江縣'];
 const RORD=['北','東北','中','南','東','離島'];
 const MIDCOS=Math.cos(23.7*Math.PI/180);
@@ -329,7 +362,7 @@ function dPath(name,P){
 }
 function tipHTML(name){
   const co=CAND[name]; if(!co)return '<div class="tc">'+name+'</div>';
-  let s='<div class="tc">'+name+'</div>';
+  let s='<div class="tc">'+name+'</div>'+resHTML(name);
   co.c.forEach(function(t){const nm=t[0],party=t[1],st=t[2];
     if(party==='und'){ s+='<div class="und">'+st+'</div>'; return; }
     const star = st.indexOf('現任')===0?'★ ':'';
@@ -342,7 +375,7 @@ const map=document.getElementById('map');
 const P=fit(mainNames,600,820,26);
 mainNames.forEach(function(n){
   const pa=document.createElementNS(SVGNS,'path');
-  pa.setAttribute('d',dPath(n,P)); pa.setAttribute('class','region'); pa.dataset.name=n;
+  pa.setAttribute('d',dPath(n,P)); pa.setAttribute('class','region'+resClass(n)); pa.dataset.name=n; resStyle(pa,n);
   map.appendChild(pa);
 });
 const insets=document.getElementById('insets');
@@ -351,7 +384,7 @@ INSET.forEach(function(n){
   const s=document.createElementNS(SVGNS,'svg'); s.setAttribute('viewBox','0 0 78 54');
   const Pi=fit([n],78,54,7);
   const pa=document.createElementNS(SVGNS,'path');
-  pa.setAttribute('d',dPath(n,Pi)); pa.setAttribute('class','region'); pa.dataset.name=n;
+  pa.setAttribute('d',dPath(n,Pi)); pa.setAttribute('class','region'+resClass(n)); pa.dataset.name=n; resStyle(pa,n);
   s.appendChild(pa); box.appendChild(s);
   const lab=document.createElement('div'); lab.className='lab';
   lab.textContent = n==='連江縣'?'馬祖(連江)':n;
@@ -382,7 +415,7 @@ Object.keys(CAND).sort(function(a,b){return RORD.indexOf(CAND[a].reg)-RORD.index
     return '<div class="cand"><span class="dot '+party+'"></span><span class="nm'+(nm.length>6?' long':'')+'">'+nmHTML+'</span>'
          +'<span class="meta">'+PN[party]+'<span class="st'+now+coop+'">'+st+'</span></span></div>';
   }).join('');
-  el.innerHTML='<div class="cname">'+name+'<span class="reg">'+co.reg+'</span></div>'+cs;
+  el.innerHTML='<div class="cname">'+name+'<span class="reg">'+co.reg+'</span></div>'+cardRes(name)+cs;
   el.addEventListener('mouseenter',function(){setOn(name,true);});
   el.addEventListener('mouseleave',function(){setOn(name,false);});
   cards.appendChild(el);
